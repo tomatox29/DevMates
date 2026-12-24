@@ -1,30 +1,11 @@
 import './App.css'
+import { Routes, Route, Link } from 'react-router-dom'
+import ExploreProjects from './pages/ExploreProjects'
 
-function App() {
+function Home() {
   return (
-    <div className="app">
-
-      {/* Navigation Bar */}
-      <nav className="navbar">
-        <div className="logo">
-          Dev<span>Mates.</span>
-        </div>
-
-        <div className="nav-links">
-          <a href="#home">Home</a>
-          <a href="#explore">Explore Projects</a>
-          <a href="#about">About</a>
-        </div>
-
-        <div className="nav-buttons">
-          <button className="login-btn">Log in</button>
-          <button className="signup-btn">Get Started</button>
-        </div>
-      </nav>
-
-      {/* Hero Section */}
+    <>
       <section className="hero-section" id="home">
-
         <div className="badge">
           ✨ Built for student creators
         </div>
@@ -41,34 +22,34 @@ function App() {
         </p>
 
         <div className="hero-buttons">
-          <button className="primary-btn">
-            Find Your Team →
-          </button>
+          <Link to="/explore">
+            <button className="primary-btn">
+              Find Your Team →
+            </button>
+          </Link>
 
-          <button className="secondary-btn">
-            Explore Projects
-          </button>
+          <Link to="/explore">
+            <button className="secondary-btn">
+              Explore Projects
+            </button>
+          </Link>
         </div>
 
         <div className="hero-note">
           🌍 Connect. Collaborate. Create.
         </div>
-
       </section>
 
-      {/* Features Section */}
-      <section className="features" id="explore">
-
+      <section className="features" id="about">
         <h2>Everything you need to build together.</h2>
 
         <div className="feature-container">
-
           <div className="feature-card">
             <div className="feature-icon">🤝</div>
             <h3>Find Collaborators</h3>
             <p>
-              Meet students who share your interests,
-              skills and passion for building.
+              Meet students who share your interests, skills
+              and passion for building.
             </p>
           </div>
 
@@ -85,20 +66,44 @@ function App() {
             <div className="feature-icon">🚀</div>
             <h3>Build Together</h3>
             <p>
-              Turn your ideas into reality by
-              working with like-minded students.
+              Turn your ideas into reality by working
+              with like-minded students.
             </p>
           </div>
-
         </div>
-
       </section>
 
-      {/* Footer */}
       <footer>
-        <p>© 2026 Student Collab. Made for student creators.</p>
+        <p>© 2026 DevMates. Made for student creators.</p>
       </footer>
+    </>
+  )
+}
 
+function App() {
+  return (
+    <div className="app">
+      <nav className="navbar">
+        <Link to="/" className="logo">
+          Dev<span>Mates.</span>
+        </Link>
+
+        <div className="nav-links">
+          <Link to="/">Home</Link>
+          <Link to="/explore">Explore Projects</Link>
+          <Link to="/#about">About</Link>
+        </div>
+
+        <div className="nav-buttons">
+          <button className="login-btn">Log in</button>
+          <button className="signup-btn">Get Started</button>
+        </div>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/explore" element={<ExploreProjects />} />
+      </Routes>
     </div>
   )
 }
