@@ -3,71 +3,205 @@ import projects from '../data/projects'
 
 function ExploreProjects() {
     const [search, setSearch] = useState('')
+    const [activeCategory, setActiveCategory] = useState('All')
+    const [followedAuthors, setFollowedAuthors] = useState([])
 
-    const filteredProjects = projects.filter((project) =>
-        project.title.toLowerCase().includes(search.toLowerCase()) ||
-        project.category.toLowerCase().includes(search.toLowerCase()) ||
-        project.skills.some((skill) =>
-            skill.toLowerCase().includes(search.toLowerCase())
+    const categories = [
+        'All',
+        ...new Set(projects.map((project) => project.category)),
+    ]
+
+    const filteredProjects = projects.filter((project) => {
+        const searchMatch =
+            project.title.toLowerCase().includes(search.toLowerCase()) ||
+            project.description.toLowerCase().includes(search.toLowerCase()) ||
+            project.category.toLowerCase().includes(search.toLowerCase()) ||
+            project.skills.some((skill) =>
+                skill.toLowerCase().includes(search.toLowerCase())
+            ) ||
+            project.author.toLowerCase().includes(search.toLowerCase())
+
+        const categoryMatch =
+            activeCategory === 'All' ||
+            project.category === activeCategory
+
+        return searchMatch && categoryMatch
+    })
+
+    const toggleFollow = (author) => {
+        setFollowedAuthors((previous) =>
+            previous.includes(author)
+                ? previous.filter((name) => name !== author)
+                : [...previous, author]
         )
-    )
+    }
 
     return (
-        <section className="explore-page">
+        <main className="explore-page">
 
-            <div className="explore-header">
-                <h1>Discover Projects</h1>
-                <p>
-                    Find exciting projects and connect with student creators.
-                </p>
+            {/* Page Heading */}
+            <section className="explore-heading">
+                <div>
+                    <span className="explore-label">DEV MATES COMMUNITY</span>
+                    <h1>Explore Projects</h1>
+                    <p>
+                        Discover ideas, meet student creators and find
+                        projects worth building together.
+                    </p>
+                </div>
 
-                <input
-                    type="text"
-                    placeholder="Search projects, skills or technologies..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className="search-input"
-                />
-            </div>
+                <div className="project-count">
+                    <span>{filteredProjects.length}</span>
+                    <p>Projects found</p>
+                </div>
+            </section>
 
-            <div className="projects-container">
+            {/* Search */}
+            <section className="explore-controls">
+                <div className="search-wrapper">
+                    <span className="search-icon">⌕</span>
+
+                    <input
+                        type="text"
+                        placeholder="Search projects, skills or creators..."
+                        value={search}
+                        onChange={(event) => setSearch(event.target.value)}
+                    />
+                </div>
+
+                <button
+                    className="create-project-btn"
+                    onClick={() =>
+                        alert('Create Project feature is coming soon!')
+                    }
+                >
+                    + Create Project
+                </button>
+            </section>
+
+            {/* Category Filters */}
+            <section className="category-filters">
+                {categories.map((category) => (
+                    <button
+                        key={category}
+                        className={
+                            activeCategory === category
+                                ? 'category-btn active'
+                                : 'category-btn'
+                        }
+                        onClick={() => setActiveCategory(category)}
+                    >
+                        {category}
+                    </button>
+                ))}
+            </section>
+
+            {/* Project List */}
+            <section className="projects-grid">
 
                 {filteredProjects.length > 0 ? (
                     filteredProjects.map((project) => (
-                        <div className="project-card" key={project.id}>
+                        <article className="dev-project-card" key={project.id}>
 
-                            <span className="project-category">
-                                {project.category}
-                            </span>
+                            {/* Creator Information */}
+                            <div className="project-creator">
+                                <div className="creator-avatar">
+                                    {project.author.charAt(0).toUpperCase()}
+                                </div>
 
-                            <h2>{project.title}</h2>
+                                <div className="creator-details">
+                                    <h3>{project.author}</h3>
+                                    <span>Student Creator</span>
+                                </div>
 
-                            <p>{project.description}</p>
-
-                            <div className="project-skills">
-                                {project.skills.map((skill) => (
-                                    <span key={skill}>{skill}</span>
-                                ))}
+                                <button
+                                    className={
+                                        followedAuthors.includes(project.author)
+                                            ? 'follow-btn following'
+                                            : 'follow-btn'
+                                    }
+                                    onClick={() => toggleFollow(project.author)}
+                                >
+                                    {followedAuthors.includes(project.author)
+                                        ? 'Following'
+                                        : '+ Follow'}
+                                </button>
                             </div>
 
-                            <div className="project-info">
-                                <span>👤 {project.author}</span>
-                                <span>👥 {project.teamSize}</span>
+                            <div className="project-divider"></div>
+
+                            {/* Project Information */}
+                            <div className="project-main-info">
+                                <span className="project-category-tag">
+                                    {project.category}
+                                </span>
+
+                                <h2>{project.title}</h2>
+
+                                <p className="project-description">
+                                    {project.description}
+                                </p>
                             </div>
 
-                            <button className="primary-btn">
-                                Join Project →
-                            </button>
+                            {/* Technologies */}
+                            <div className="project-tech-section">
+                                <span className="section-label">
+                                    TECHNOLOGIES
+                                </span>
 
-                        </div>
+                                <div className="project-tech-tags">
+                                    {project.skills.map((skill) => (
+                                        <span key={skill}>{skill}</span>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Project Footer */}
+                            <div className="project-card-footer">
+
+                                <div className="team-info">
+                                    <span className="team-icon">◉</span>
+                                    <div>
+                                        <strong>{project.teamSize}</strong>
+                                        <small>Team members</small>
+                                    </div>
+                                </div>
+
+                                <button
+                                    className="request-join-btn"
+                                    onClick={() =>
+                                        alert(
+                                            'Project joining will be available after we build authentication.'
+                                        )
+                                    }
+                                >
+                                    Request to Join →
+                                </button>
+
+                            </div>
+
+                        </article>
                     ))
                 ) : (
-                    <p>No projects found.</p>
+                    <div className="no-projects">
+                        <h2>No projects found</h2>
+                        <p>
+                            Try searching with another keyword or category.
+                        </p>
+                        <button
+                            onClick={() => {
+                                setSearch('')
+                                setActiveCategory('All')
+                            }}
+                        >
+                            Clear Filters
+                        </button>
+                    </div>
                 )}
 
-            </div>
+            </section>
 
-        </section>
+        </main>
     )
 }
 
